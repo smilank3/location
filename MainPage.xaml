@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="HeatMapApp.MainPage"
+             Title="Location Heat Map">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <maps:Map x:Name="map"
+                  Grid.Row="0"
+                  IsShowingUser="True"
+                  MapType="Street" />
+
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="16"
+                             Spacing="10"
+                             BackgroundColor="{AppThemeBinding Light=White, Dark=#1f1f1f}">
+
+            <Label x:Name="statusLabel"
+                   Text="Stopped"
+                   HorizontalOptions="Center"
+                   FontSize="14" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button x:Name="trackBtn"
+                        Text="Start Tracking"
+                        Clicked="OnTrackClicked"
+                        WidthRequest="160" />
+                <Button Text="Clear"
+                        Clicked="OnClearClicked"
+                        BackgroundColor="#b00020"
+                        WidthRequest="90" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
